@@ -1,22 +1,20 @@
-#!/usr/bin/env python3
-"""Friendly robot baking bread: flour-dusted robot, lopsided loaf.
+"""Robot ramah yang belajar memanggang roti.
 
-Copies the bundled 1024x1024 entry.png to the output directory.
-Standard library only, deterministic.
+Program menyalin gambar entry.png yang berdampingan dengan berkas
+ini ke direktori keluaran yang ditentukan lingkungan.
 """
+
 import os
 import shutil
+from pathlib import Path
 
 
 def main() -> None:
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    here = os.path.dirname(os.path.abspath(__file__))
-    shutil.copyfile(
-        os.path.join(here, "entry.png"),
-        os.path.join(out, "entry.png"),
-    )
-    assert os.path.getsize(os.path.join(out, "entry.png")) < 1048576
+    sumber = Path(__file__).resolve().parent / "entry.png"
+    folder = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    folder.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(sumber, folder / "entry.png")
+    assert (folder / "entry.png").stat().st_size == sumber.stat().st_size > 0
 
 
 if __name__ == "__main__":
